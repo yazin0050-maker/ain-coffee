@@ -3,427 +3,399 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>كوفي عين | AIN COFFEE - المنيو التفاعلي</title>
+  <title>كوفي عين | AIN COFFEE</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-            serif: ['Amiri', 'serif'],
-          },
+          fontFamily: { sans: ['Cairo', 'sans-serif'] },
           colors: {
             obsidian: '#0A0A0C',
             charcoal: '#141418',
             card: '#1B1B21',
             gold: '#D4AF37',
             goldLight: '#F3E5AB',
-            amberGlow: '#B8860B',
           }
         }
       }
     }
   </script>
   <style>
-    body {
-      background-color: #0A0A0C;
-      color: #F5F5F7;
-      overflow-x: hidden;
-    }
-    .gold-gradient {
-      background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B8860B 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
-      color: #0A0A0C;
-      transition: all 0.3s ease;
-    }
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45);
-    }
-    .glass {
-      background: rgba(27, 27, 33, 0.72);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 55, 0.16);
-    }
-    .card-hover {
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      border-color: rgba(212, 175, 55, 0.5);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
-    }
-    .animate-float {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      50% { transform: scale(1.05); opacity: 0.25; }
-      100% { transform: scale(0.95); opacity: 0.7; }
-    }
-    .eye-ring {
-      animation: pulseRing 4s ease-in-out infinite;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0A0A0C;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #2C2C35;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
-    }
+    body { background-color: #0A0A0C; color: #F5F5F7; -webkit-tap-highlight-color: transparent; }
+    .gold-text { background: linear-gradient(135deg, #D4AF37, #F3E5AB, #B8860B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #D4AF37, #B8860B); color: #0A0A0C; }
+    .glass { background: rgba(27, 27, 33, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.2); }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold selection:text-obsidian">
+<body class="font-sans antialiased">
 
-  <!-- Ambient Background Glow -->
-  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-    <div class="absolute -top-40 -right-40 w-96 h-96 bg-gold/10 rounded-full blur-[130px]"></div>
-    <div class="absolute top-1/2 -left-40 w-96 h-96 bg-amberGlow/10 rounded-full blur-[150px]"></div>
-  </div>
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 glass border-b border-gold/15">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <!-- Custom Ain Eye Logo SVG -->
-        <div class="relative w-11 h-11 flex items-center justify-center rounded-2xl bg-charcoal border border-gold/40 shadow-lg">
+        <div class="w-11 h-11 rounded-2xl bg-charcoal border border-gold/40 flex items-center justify-center">
           <svg class="w-7 h-7 text-gold" viewBox="0 0 64 64" fill="none">
-            <path d="M6 32C13 18 22 12 32 12C42 12 51 18 58 32C51 46 42 52 32 52C22 52 13 46 6 32Z" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="3.2"/>
+            <path d="M6 32C13 18 22 12 32 12C42 12 51 18 58 32C51 46 42 52 32 52C22 52 13 46 6 32Z" stroke="currentColor" stroke-width="3.5"/>
+            <circle cx="32" cy="32" r="9" stroke="currentColor" stroke-width="3.5"/>
             <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
           </svg>
         </div>
         <div>
-          <h1 class="text-2xl font-black tracking-wide gold-gradient leading-none">كوفي عين</h1>
-          <span class="text-[11px] tracking-[0.25em] text-gray-400 uppercase">AIN COFFEE ROASTERS</span>
+          <h1 class="text-2xl font-black gold-text leading-none">كوفي عين</h1>
+          <span class="text-[10px] tracking-[0.25em] text-gray-400">AIN COFFEE ROASTERS</span>
         </div>
       </div>
 
-      <div class="flex items-center gap-3">
-        <button onclick="openBaristaModal()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal hover:bg-card border border-gold/30 text-sm text-goldLight transition">
-          <span>✨</span>
-          <span>مرشد الباريستا الذكي</span>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openBaristaModal()" class="px-3.5 py-2 rounded-xl bg-charcoal border border-gold/30 text-xs sm:text-sm text-goldLight font-bold active:scale-95 transition">
+          ✨ مرشد الباريستا
         </button>
-
-        <button onclick="toggleCart()" class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl btn-gold font-bold text-sm shadow-lg">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
+        <button type="button" onclick="toggleCart(true)" class="flex items-center gap-2 px-4 py-2 rounded-xl btn-gold font-extrabold text-sm active:scale-95 transition">
           <span>السلة</span>
-          <span id="cart-count" class="bg-obsidian text-gold text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          <span id="cart-count" class="bg-obsidian text-gold text-xs px-2 py-0.5 rounded-full">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
-    <div class="glass rounded-3xl p-7 sm:p-12 relative overflow-hidden">
-      <div class="absolute -left-16 -bottom-16 w-72 h-72 rounded-full border border-gold/15 eye-ring pointer-events-none"></div>
-      <div class="absolute -left-8 -bottom-8 w-56 h-56 rounded-full border border-gold/20 pointer-events-none"></div>
-
-      <div class="grid lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-8 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-gold animate-ping"></span>
-            <span>محمصة ومقهى مختص • تحميص طازج يومياً</span>
-          </div>
-          <h2 class="text-3xl sm:text-5xl font-black leading-tight">
-            كل رشفة في <span class="gold-gradient">كوفي عين</span><br/>
-            تُروى على أصولها
-          </h2>
-          <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-            اكتشف محاصيلنا المختارة بعناية من مرتفعات إثيوبيا وكولومبيا واليمن. اختر مزاجك، خصّص كوبك بدقة الباريستا، وتابع تحضيره لحظة بلحظة.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#menu-section" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm">
-              استكشف المنيو الآن
-            </a>
-            <button onclick="openBaristaModal()" class="px-6 py-3 rounded-xl bg-charcoal hover:bg-card border border-gold/35 text-goldLight font-semibold text-sm transition flex items-center gap-2">
-              <span>✨</span>
-              <span>رشّح لي كوب على مزاجي</span>
-            </button>
-          </div>
+  <!-- Hero -->
+  <section class="max-w-7xl mx-auto px-4 pt-8 pb-6">
+    <div class="glass rounded-3xl p-6 sm:p-10 grid lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-8 space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-bold">
+          محمصة ومقهى مختص • تحميص طازج يومياً
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black leading-tight">
+          كل رشفة في <span class="gold-text">كوفي عين</span> تُروى على أصولها
+        </h2>
+        <p class="text-gray-300 text-sm sm:text-base max-w-2xl">
+          اكتشف محاصيلنا المختارة من إثيوبيا وكولومبيا واليمن. اختر مزاجك، خصّص كوبك بدقة الباريستا، وتابع تحضيره لحظة بلحظة.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#menu-section" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm">استكشف المنيو الآن</a>
+          <button type="button" onclick="openBaristaModal()" class="px-5 py-3 rounded-xl bg-charcoal border border-gold/40 text-goldLight font-bold text-sm">
+            ✨ رشّح لي كوب على مزاجي
+          </button>
         </div>
+      </div>
 
-        <!-- Featured Signature Card -->
-        <div class="lg:col-span-4">
-          <div class="bg-charcoal/90 border border-gold/30 rounded-2xl p-6 animate-float shadow-2xl">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-gold/20 text-gold">إصدار العين الخاص</span>
-              <span class="text-gold font-black text-lg">24 ر.س</span>
-            </div>
-            <div class="text-4xl mb-3">☕✨</div>
-            <h3 class="text-xl font-bold text-white mb-1">سيغنتشر عين الذهبي</h3>
-            <p class="text-xs text-gray-400 leading-relaxed mb-4">
-              إسبريسو مزدوج من محصول إثيوبي مجفف مع لمسة كراميل مملح وحليب مخملي مبخر بدرجة 60° مئوية.
-            </p>
-            <button onclick="openItemModal(1)" class="w-full py-2.5 rounded-xl bg-gold/15 hover:bg-gold hover:text-obsidian border border-gold/40 text-gold font-bold text-sm transition">
-              تخصيص وطلب الكوب
-            </button>
-          </div>
+      <div class="lg:col-span-4 bg-charcoal border border-gold/30 rounded-2xl p-5">
+        <div class="flex justify-between items-center mb-2">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-gold/20 text-gold">إصدار العين الخاص</span>
+          <span class="text-gold font-black text-lg">24 ر.س</span>
         </div>
+        <div class="text-3xl mb-2">☕✨</div>
+        <h3 class="text-lg font-bold text-white mb-1">سيغنتشر عين الذهبي</h3>
+        <p class="text-xs text-gray-400 mb-4">إسبريسو مزدوج من محصول إثيوبي مجفف مع لمسة كراميل مملح وحليب مخملي.</p>
+        <button type="button" onclick="openItemModal(1)" class="w-full py-2.5 rounded-xl bg-gold/20 hover:bg-gold hover:text-obsidian border border-gold/40 text-gold font-bold text-sm transition">
+          تخصيص وطلب الكوب
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Mood Filter & Search Bar -->
-  <section id="menu-section" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-6">
+  <!-- Filters & Menu -->
+  <section id="menu-section" class="max-w-7xl mx-auto px-4 py-4 space-y-5">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
         <h3 class="text-2xl font-black text-white">وش مزاجك اليوم؟</h3>
-        <p class="text-sm text-gray-400">اختر الحالة المزاجية أو التصنيف لتصفية المشروبات</p>
+        <p class="text-xs text-gray-400">اضغط على أي مزاج أو صنف لتصفية المشروبات</p>
       </div>
-
-      <!-- Search Input -->
-      <div class="relative w-full md:w-80">
-        <input id="search-input" type="text" oninput="filterMenu()" placeholder="ابحث عن مشروب أو إيحاء (فراولة، كراميل...)"
-          class="w-full bg-card border border-white/10 focus:border-gold rounded-xl py-2.5 pr-10 pl-4 text-sm text-white placeholder-gray-500 focus:outline-none transition">
-        <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
-        </svg>
-      </div>
+      <input id="search-input" type="text" oninput="renderMenu()" placeholder="ابحث عن مشروب أو إيحاء..."
+        class="w-full md:w-72 bg-card border border-white/15 focus:border-gold rounded-xl py-2.5 px-4 text-sm text-white focus:outline-none">
     </div>
 
-    <!-- Mood Chips -->
-    <div class="flex items-center gap-2.5 overflow-x-auto pb-2" id="mood-filters">
-      <button onclick="setMood('all')" data-mood="all" class="mood-btn active px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-gold text-obsidian transition">
-        الكل (8)
-      </button>
-      <button onclick="setMood('focus')" data-mood="focus" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10 hover:border-gold/40 transition">
-        ⚡ تركيز عالي
-      </button>
-      <button onclick="setMood('chill')" data-mood="chill" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10 hover:border-gold/40 transition">
-        🌙 روقان ومخمخة
-      </button>
-      <button onclick="setMood('sweet')" data-mood="sweet" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10 hover:border-gold/40 transition">
-        🍯 حلاوة متوازنة
-      </button>
-      <button onclick="setMood('cold')" data-mood="cold" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10 hover:border-gold/40 transition">
-        🧊 انتعاش بارد
-      </button>
+    <!-- Mood Buttons -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+      <button type="button" onclick="setMood('all')" data-mood="all" class="mood-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-gold text-obsidian">الكل (8)</button>
+      <button type="button" onclick="setMood('focus')" data-mood="focus" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10">⚡ تركيز عالي</button>
+      <button type="button" onclick="setMood('chill')" data-mood="chill" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10">🌙 روقان ومخمخة</button>
+      <button type="button" onclick="setMood('sweet')" data-mood="sweet" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10">🍯 حلاوة متوازنة</button>
+      <button type="button" onclick="setMood('cold')" data-mood="cold" class="mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10">🧊 انتعاش بارد</button>
     </div>
 
     <!-- Category Tabs -->
-    <div class="flex items-center gap-6 border-b border-white/10 text-sm font-bold">
-      <button onclick="setCategory('all')" data-cat="all" class="cat-btn pb-3 border-b-2 border-gold text-gold transition">جميع الأصناف</button>
-      <button onclick="setCategory('espresso')" data-cat="espresso" class="cat-btn pb-3 border-b-2 border-transparent text-gray-400 hover:text-white transition">مشروبات الإسبريسو</button>
-      <button onclick="setCategory('drip')" data-cat="drip" class="cat-btn pb-3 border-b-2 border-transparent text-gray-400 hover:text-white transition">القهوة المقطرة</button>
-      <button onclick="setCategory('dessert')" data-cat="dessert" class="cat-btn pb-3 border-b-2 border-transparent text-gray-400 hover:text-white transition">حلى عين</button>
+    <div class="flex items-center gap-5 border-b border-white/10 text-sm font-bold overflow-x-auto">
+      <button type="button" onclick="setCategory('all')" data-cat="all" class="cat-btn pb-3 border-b-2 border-gold text-gold whitespace-nowrap">جميع الأصناف</button>
+      <button type="button" onclick="setCategory('espresso')" data-cat="espresso" class="cat-btn pb-3 border-b-2 border-transparent text-gray-400 whitespace-nowrap">مشروبات الإسبريسو</button>
+      <button type="button" onclick="setCategory('drip')" data-cat="drip" class="cat-btn pb-3 border-b-2 border-transparent text-gray-400 whitespace-nowrap">القهوة المقطرة</button>
+      <button type="button" onclick="setCategory('dessert')" data-cat="dessert" class="cat-btn pb-3 border-b-2 border-transparent text-gray-400 whitespace-nowrap">حلى عين</button>
     </div>
 
-    <!-- Menu Grid -->
-    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2 pb-16">
-      <!-- Populated by JavaScript -->
-    </div>
+    <!-- Products Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-16"></div>
   </section>
 
-  <!-- Item Customization Modal -->
-  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-charcoal border border-gold/30 rounded-3xl max-w-lg w-full p-6 sm:p-7 relative shadow-2xl max-h-[90vh] overflow-y-auto">
-      <button onclick="closeItemModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-card hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white">✕</button>
-
+  <!-- Item Modal -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="bg-charcoal border border-gold/40 rounded-3xl max-w-md w-full p-6 relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeItemModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-card text-gray-300 font-bold">✕</button>
       <div id="modal-content"></div>
     </div>
   </div>
 
-  <!-- Smart Barista Recommender Modal -->
-  <div id="barista-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-charcoal border border-gold/40 rounded-3xl max-w-md w-full p-6 sm:p-7 relative shadow-2xl">
-      <button onclick="closeBaristaModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-card hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white">✕</button>
-
-      <div class="text-center space-y-2 mb-6">
-        <span class="inline-block text-3xl">✨</span>
-        <h3 class="text-2xl font-black gold-gradient">مرشد الباريستا في كوفي عين</h3>
-        <p class="text-xs text-gray-400">أجب على 3 اختيارات سريعة وسنختار لك الكوب المثالي</p>
+  <!-- Barista Modal -->
+  <div id="barista-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4">
+    <div class="bg-charcoal border border-gold/40 rounded-3xl max-w-md w-full p-6 relative space-y-4">
+      <button type="button" onclick="closeBaristaModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-card text-gray-300 font-bold">✕</button>
+      <div class="text-center">
+        <div class="text-3xl mb-1">✨</div>
+        <h3 class="text-xl font-black gold-text">مرشد الباريستا في كوفي عين</h3>
+        <p class="text-xs text-gray-400">اختر تفضيلاتك لنرشح لك الكوب الأنسب</p>
       </div>
-
-      <div class="space-y-4 text-sm">
+      <div class="space-y-3 text-sm">
         <div>
-          <label class="block text-gray-300 font-bold mb-2">1. تفضل مشروبك حار أم بارد؟</label>
+          <p class="font-bold text-gray-300 mb-1.5">1. الحرارة:</p>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="selectQuiz('temp', 'hot', this)" class="quiz-temp py-2.5 rounded-xl bg-card border border-gold text-gold font-bold">☕ حار</button>
-            <button type="button" onclick="selectQuiz('temp', 'cold', this)" class="quiz-temp py-2.5 rounded-xl bg-card border border-white/10 text-gray-300">🧊 بارد</button>
+            <button type="button" onclick="selectQuiz('temp','hot',this)" class="quiz-temp py-2 rounded-xl bg-card border border-gold text-gold font-bold">☕ حار</button>
+            <button type="button" onclick="selectQuiz('temp','cold',this)" class="quiz-temp py-2 rounded-xl bg-card border border-white/10 text-gray-300">🧊 بارد</button>
           </div>
         </div>
-
         <div>
-          <label class="block text-gray-300 font-bold mb-2">2. تحب القهوة مع حليب أم سوداء صافية؟</label>
+          <p class="font-bold text-gray-300 mb-1.5">2. الحليب:</p>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="selectQuiz('milk', 'yes', this)" class="quiz-milk py-2.5 rounded-xl bg-card border border-gold text-gold font-bold">🥛 بالحليب</button>
-            <button type="button" onclick="selectQuiz('milk', 'no', this)" class="quiz-milk py-2.5 rounded-xl bg-card border border-white/10 text-gray-300">🖤 سوداء</button>
+            <button type="button" onclick="selectQuiz('milk','yes',this)" class="quiz-milk py-2 rounded-xl bg-card border border-gold text-gold font-bold">🥛 بالحليب</button>
+            <button type="button" onclick="selectQuiz('milk','no',this)" class="quiz-milk py-2 rounded-xl bg-card border border-white/10 text-gray-300">🖤 سوداء</button>
           </div>
         </div>
-
         <div>
-          <label class="block text-gray-300 font-bold mb-2">3. الإيحاء المفضل لديك؟</label>
+          <p class="font-bold text-gray-300 mb-1.5">3. الإيحاء:</p>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="selectQuiz('flavor', 'sweet', this)" class="quiz-flavor py-2.5 rounded-xl bg-card border border-gold text-gold font-bold">🍫 شوكولاتة وكراميل</button>
-            <button type="button" onclick="selectQuiz('flavor', 'fruity', this)" class="quiz-flavor py-2.5 rounded-xl bg-card border border-white/10 text-gray-300">🍓 فاكهي وعطري</button>
+            <button type="button" onclick="selectQuiz('flavor','sweet',this)" class="quiz-flavor py-2 rounded-xl bg-card border border-gold text-gold font-bold">🍫 شوكولاتة وكراميل</button>
+            <button type="button" onclick="selectQuiz('flavor','fruity',this)" class="quiz-flavor py-2 rounded-xl bg-card border border-white/10 text-gray-300">🍓 فاكهي وعطري</button>
           </div>
         </div>
-
-        <button onclick="recommendDrink()" class="w-full py-3 rounded-xl btn-gold font-black text-sm mt-2">
-          اكشف ترشيح الباريستا
-        </button>
-
-        <div id="barista-result" class="hidden mt-4 p-4 rounded-2xl bg-card border border-gold/40 text-center space-y-2"></div>
+        <button type="button" onclick="recommendDrink()" class="w-full py-3 rounded-xl btn-gold font-black">اكشف ترشيح الباريستا</button>
+        <div id="barista-result" class="hidden p-4 rounded-2xl bg-card border border-gold/40 text-center space-y-2"></div>
       </div>
     </div>
   </div>
 
   <!-- Cart Drawer -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
-    <div class="absolute top-0 left-0 h-full w-full max-w-md bg-charcoal border-r border-gold/25 p-6 flex flex-col justify-between shadow-2xl">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75"></div>
+    <div class="absolute top-0 left-0 h-full w-full max-w-sm bg-charcoal border-r border-gold/30 p-5 flex flex-col justify-between">
       <div>
-        <div class="flex items-center justify-between pb-4 border-b border-white/10">
-          <h3 class="text-xl font-black text-white">سلة طلباتك</h3>
-          <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-card flex items-center justify-center text-gray-400 hover:text-white">✕</button>
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <h3 class="text-lg font-black text-white">سلة طلباتك</h3>
+          <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded-full bg-card text-gray-300">✕</button>
         </div>
-
-        <div id="cart-items" class="mt-4 space-y-3 max-h-[55vh] overflow-y-auto pr-1">
-          <!-- Cart Items -->
-        </div>
+        <div id="cart-items" class="mt-4 space-y-3 max-h-[60vh] overflow-y-auto"></div>
       </div>
-
-      <div class="pt-4 border-t border-white/10 space-y-4">
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-gray-400">الإجمالي (شامل الضريبة)</span>
-          <span id="cart-total" class="text-2xl font-black text-gold">0 ر.س</span>
+      <div class="pt-3 border-t border-white/10 space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-sm text-gray-400">الإجمالي</span>
+          <span id="cart-total" class="text-xl font-black text-gold">0 ر.س</span>
         </div>
-        <button onclick="placeOrder()" id="checkout-btn" class="w-full py-3.5 rounded-xl btn-gold font-black text-base disabled:opacity-40" disabled>
+        <button type="button" id="checkout-btn" onclick="placeOrder()" disabled class="w-full py-3 rounded-xl btn-gold font-black disabled:opacity-40">
           تأكيد الطلب وبدء التحضير
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Live Order Tracking Banner -->
-  <div id="order-tracker" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-40 hidden glass border border-gold/50 rounded-2xl p-4 shadow-2xl">
-    <div class="flex items-center justify-between mb-2">
-      <div class="flex items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span class="font-bold text-sm text-white">تتبع طلبك الحي • #AIN-409</span>
-      </div>
-      <button onclick="document.getElementById('order-tracker').classList.add('hidden')" class="text-xs text-gray-400 hover:text-white">إخفاء</button>
+  <!-- Order Tracker -->
+  <div id="order-tracker" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-40 hidden glass border border-gold/50 rounded-2xl p-4">
+    <div class="flex justify-between items-center mb-1">
+      <span class="font-bold text-sm text-white">🟢 تتبع طلبك • #AIN-409</span>
+      <button type="button" onclick="document.getElementById('order-tracker').classList.add('hidden')" class="text-xs text-gray-400">إخفاء</button>
     </div>
     <p id="tracker-status" class="text-xs text-goldLight mb-2">الباريستا يطحن حبوب القهوة الطازجة الآن...</p>
-    <div class="w-full bg-obsidian rounded-full h-2 overflow-hidden">
-      <div id="tracker-bar" class="bg-gold h-2 rounded-full transition-all duration-1000" style="width: 30%"></div>
+    <div class="w-full bg-obsidian rounded-full h-2">
+      <div id="tracker-bar" class="bg-gold h-2 rounded-full transition-all duration-700" style="width:35%"></div>
     </div>
   </div>
 
   <script>
     const menuItems = [
-      {
-        id: 1,
-        name: "سيغنتشر عين الذهبي",
-        en: "Ain Golden Signature",
-        category: "espresso",
-        moods: ["sweet", "chill"],
-        temp: "hot",
-        milk: true,
-        flavorType: "sweet",
-        price: 24,
-        emoji: "☕✨",
-        badge: "الأكثر طلباً",
-        desc: "إسبريسو مزدوج من محصول إثيوبي مجفف مع صوص الكراميل المملح المحضر منزلياً وحليب مخملي.",
-        notes: ["كراميل مملح", "بندق محمص", "شوكولاتة بالحليب"],
-        stats: { acidity: 35, body: 85, sweetness: 90 }
-      },
-      {
-        id: 2,
-        name: "فلات وايت عين",
-        en: "Ain Velvet Flat White",
-        category: "espresso",
-        moods: ["focus", "chill"],
-        temp: "hot",
-        milk: true,
-        flavorType: "sweet",
-        price: 19,
-        emoji: "🥛☕",
-        badge: "كلاسيك",
-        desc: "جرعة ريستريتو مركزة مع طبقة رقيقة من الحليب المبخر بدرجة حرارة مثالية لإبراز حلاوة الحليب الطبيعية.",
-        notes: ["كاكاو داكن", "لوز", "قوام كريمي"],
-        stats: { acidity: 40, body: 80, sweetness: 65 }
-      },
-      {
-        id: 3,
-        name: "آيس سبانش عين",
-        en: "Iced Ain Spanish Latte",
-        category: "espresso",
-        moods: ["sweet", "cold"],
-        temp: "cold",
-        milk: true,
-        flavorType: "sweet",
-        price: 22,
-        emoji: "🧊🥤",
-        badge: "منعش",
-        desc: "مزيج بارد غني يجمع بين الإسبريسو الفاخر والحليب المكثف المحلى فوق مكعبات الثلج الكريستالية.",
-        notes: ["توفي", "فانيليا", "قهوة محمصة"],
-        stats: { acidity: 25, body: 85, sweetness: 95 }
-      },
-      {
-        id: 4,
-        name: "V60 إثيوبيا همبيلا",
-        en: "Ethiopia Hambela V60",
-        category: "drip",
-        moods: ["focus", "chill"],
-        temp: "hot",
-        milk: false,
-        flavorType: "fruity",
-        price: 23,
-        emoji: "🫖🍓",
-        badge: "محصول فاخر",
-        desc: "قهوة مقطرة يدوياً بمعالجة مجففة تمنحك كوباً عطرياً مليئاً بإيحاءات الفواكه الحمراء والزهور.",
-        notes: ["فراولة برية", "ياسمين", "خوخ"],
-        stats: { acidity: 80, body: 55, sweetness: 85 }
-      },
-      {
-        id: 5,
-        name: "آيس دريب كولومبيا بينك",
-        en: "Iced Colombia Pink Bourbon",
-        category: "drip",
-        moods: ["cold", "focus"],
-        temp: "cold",
-        milk: false,
-        flavorType: "fruity",
-        price: 25,
-        emoji: "🧊🍑",
-        badge: "محدود",
-        desc: "تقطير بارد مباشر على الثلج يحبس العطرية الفاكهية والانتعاش الحمضي المتوازن.",
-        notes: ["مانجو", "حمضيات", "عسل أبيض"],
-        stats: { acidity: 85, body: 50, sweetness: 80 }
-      },
-      {
-        id: 6,
-        name: "كورتادو عين",
-        en: "Ain Double Cortado",
-        category: "espresso",
-        moods: ["focus"],
-        temp: "hot",
-        milk: true,
-        flavorType: "sweet",
-        price: 17,
-        emoji: "🥃☕",
-        badge: "تركيز",
-        desc: "توازن مثالي بنسبة 1:1 بين الإسبريسو القوي والحليب الدافئ 
+      { id: 1, name: "سيغنتشر عين الذهبي", en: "Ain Golden Signature", category: "espresso", moods: ["sweet", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 24, emoji: "☕✨", badge: "الأكثر طلباً", desc: "إسبريسو مزدوج من محصول إثيوبي مجفف مع صوص الكراميل المملح وحليب مخملي.", notes: ["كراميل مملح", "بندق", "شوكولاتة"], stats: { acidity: 35, body: 85, sweetness: 90 } },
+            { id: 2, name: "فلات وايت عين", en: "Ain Flat White", category: "espresso", moods: ["focus", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 19, emoji: "🥛☕", badge: "كلاسيك", desc: "جرعة ريستريتو مركزة مع حليب مبخر بقوام مخملي ناعم.", notes: ["كاكاو داكن", "لوز", "كريمي"], stats: { acidity: 40, body: 80, sweetness: 65 } },
+      { id: 3, name: "آيس سبانش عين", en: "Iced Ain Spanish", category: "espresso", moods: ["sweet", "cold"], temp: "cold", milk: true, flavorType: "sweet", price: 22, emoji: "🧊🥤", badge: "منعش", desc: "إسبريسو فاخر مع الحليب المكثف المحلى فوق مكعبات الثلج.", notes: ["توفي", "فانيليا", "قهوة محمصة"], stats: { acidity: 25, body: 85, sweetness: 95 } },
+      { id: 4, name: "V60 إثيوبيا همبيلا", en: "Ethiopia Hambela V60", category: "drip", moods: ["focus", "chill"], temp: "hot", milk: false, flavorType: "fruity", price: 23, emoji: "🫖🍓", badge: "محصول فاخر", desc: "تقطير يدوي بمعالجة مجففة يمنحك إيحاءات الفواكه الحمراء والزهور.", notes: ["فراولة برية", "ياسمين", "خوخ"], stats: { acidity: 80, body: 55, sweetness: 85 } },
+      { id: 5, name: "آيس دريب كولومبيا", en: "Iced Colombia Drip", category: "drip", moods: ["cold", "focus"], temp: "cold", milk: false, flavorType: "fruity", price: 25, emoji: "🧊🍑", badge: "محدود", desc: "تقطير بارد مباشر على الثلج يحبس العطرية الفاكهية والانتعاش.", notes: ["مانجو", "حمضيات", "عسل"], stats: { acidity: 85, body: 50, sweetness: 80 } },
+      { id: 6, name: "كورتادو عين", en: "Ain Cortado", category: "espresso", moods: ["focus"], temp: "hot", milk: true, flavorType: "sweet", price: 17, emoji: "🥃☕", badge: "تركيز", desc: "توازن 1:1 بين الإسبريسو القوي والحليب الدافئ لعشاق نكهة البن.", notes: ["شوكولاتة داكنة", "جوز"], stats: { acidity: 45, body: 90, sweetness: 50 } },
+      { id: 7, name: "كولد برو 18 ساعة", en: "18-Hr Cold Brew", category: "drip", moods: ["cold", "focus"], temp: "cold", milk: false, flavorType: "sweet", price: 21, emoji: "🖤🧊", badge: "كافيين عالي", desc: "منقوع على البارد 18 ساعة لأعلى نعومة وأقل مرارة.", notes: ["شوكولاتة", "دبس التمر"], stats: { acidity: 20, body: 95, sweetness: 70 } },
+      { id: 8, name: "كيكة التمر بالبيكان", en: "Date & Pecan Cake", category: "dessert", moods: ["sweet", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 26, emoji: "🍰🍯", badge: "حلى عين", desc: "كيكة تمر دافئة مع صوص التوفي الساخن وحبات البيكان المحمصة.", notes: ["تمر سكري", "توفي", "بيكان"], stats: { acidity: 10, body: 90, sweetness: 95 } }
+    ];
+
+    let activeMood = 'all', activeCategory = 'all', cart = [], quizState = { temp: 'hot', milk: 'yes', flavor: 'sweet' };
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const list = menuItems.filter(i =>
+        (activeMood === 'all' || i.moods.includes(activeMood)) &&
+        (activeCategory === 'all' || i.category === activeCategory) &&
+        (!q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.notes.some(n => n.includes(q)))
+      );
+      grid.innerHTML = list.length ? list.map(i => `
+        <div class="bg-card border border-white/10 rounded-3xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-gold/15 text-gold">${i.badge}</span>
+              <span class="text-lg font-black text-gold">${i.price} ر.س</span>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-charcoal flex items-center justify-center text-2xl mb-3">${i.emoji}</div>
+            <h4 class="text-base font-bold text-white">${i.name}</h4>
+            <p class="text-[11px] text-gray-500 mb-2">${i.en}</p>
+            <p class="text-xs text-gray-300 mb-3">${i.desc}</p>
+            <div class="flex flex-wrap gap-1 mb-4">
+              ${i.notes.map(n => `<span class="text-[10px] px-2 py-0.5 rounded bg-charcoal text-gray-300">${n}</span>`).join('')}
+            </div>
+          </div>
+          <button type="button" onclick="openItemModal(${i.id})" class="w-full py-2.5 rounded-xl bg-charcoal hover:bg-gold hover:text-obsidian border border-gold/40 text-gold font-bold text-xs transition">
+            عرض الإيحاءات والتخصيص +
+          </button>
+        </div>
+      `).join('') : `<div class="col-span-full text-center py-12 glass rounded-2xl text-gray-400">لا توجد أصناف مطابقة لبحثك</div>`;
+    }
+
+    function setMood(m) {
+      activeMood = m;
+      document.querySelectorAll('.mood-btn').forEach(b => {
+        b.className = b.dataset.mood === m
+          ? 'mood-btn px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap bg-gold text-obsidian'
+          : 'mood-btn px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap bg-card text-gray-300 border border-white/10';
+      });
+      renderMenu();
+    }
+
+    function setCategory(c) {
+      activeCategory = c;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.className = b.dataset.cat === c
+          ? 'cat-btn pb-3 border-b-2 border-gold text-gold whitespace-nowrap'
+          : 'cat-btn pb-3 border-b-2 border-transparent text-gray-400 whitespace-nowrap';
+      });
+      renderMenu();
+    }
+
+    function openItemModal(id) {
+      const i = menuItems.find(x => x.id === id);
+      const isDrink = i.category !== 'dessert';
+      document.getElementById('modal-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-2xl bg-card flex items-center justify-center text-3xl">${i.emoji}</div>
+            <div>
+              <span class="text-xs text-gold font-bold">${i.badge}</span>
+              <h3 class="text-xl font-black text-white">${i.name}</h3>
+            </div>
+          </div>
+          <p class="text-xs text-gray-300">${i.desc}</p>
+          <div class="bg-card rounded-2xl p-3.5 space-y-2 text-xs">
+            <div class="flex justify-between"><span>الحموضة</span><span class="text-gold font-bold">${i.stats.acidity}%</span></div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full"><div class="bg-gold h-1.5 rounded-full" style="width:${i.stats.acidity}%"></div></div>
+            <div class="flex justify-between"><span>القوام</span><span class="text-gold font-bold">${i.stats.body}%</span></div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full"><div class="bg-gold h-1.5 rounded-full" style="width:${i.stats.body}%"></div></div>
+            <div class="flex justify-between"><span>الحلاوة</span><span class="text-gold font-bold">${i.stats.sweetness}%</span></div>
+            <div class="w-full bg-obsidian h-1.5 rounded-full"><div class="bg-gold h-1.5 rounded-full" style="width:${i.stats.sweetness}%"></div></div>
+          </div>
+          ${isDrink ? `
+            <select id="opt-size" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-sm text-white">
+              <option value="وسط (8 oz)|0">وسط (8 oz)</option>
+              <option value="كبير (12 oz)|3">كبير (12 oz) (+3 ر.س)</option>
+            </select>
+            ${i.milk ? `<select id="opt-milk" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-sm text-white">
+              <option value="حليب طازج|0">حليب طازج</option>
+              <option value="حليب شوفان|4">حليب شوفان (+4 ر.س)</option>
+            </select>` : `<input type="hidden" id="opt-milk" value="بدون حليب|0">`}
+          ` : `<input type="hidden" id="opt-size" value="قطعة|0"><input type="hidden" id="opt-milk" value="تقديم دافئ|0">`}
+          <button type="button" onclick="addToCart(${i.id})" class="w-full py-3 rounded-xl btn-gold font-black text-sm">إضافة إلى السلة</button>
+        </div>`;
+      const m = document.getElementById('item-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const m = document.getElementById('item-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function addToCart(id) {
+      const i = menuItems.find(x => x.id === id);
+      const s = document.getElementById('opt-size').value.split('|');
+      const mk = document.getElementById('opt-milk').value.split('|');
+      cart.push({ uid: Date.now(), name: i.name, emoji: i.emoji, details: `${s[0]} • ${mk[0]}`, price: i.price + Number(s[1]) + Number(mk[1]) });
+      updateCartUI(); closeItemModal(); toggleCart(true);
+    }
+
+    function removeFromCart(uid) {
+      cart = cart.filter(x => x.uid !== uid);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById('cart-count').innerText = cart.length;
+      const box = document.getElementById('cart-items');
+      const btn = document.getElementById('checkout-btn');
+      if (!cart.length) {
+        box.innerHTML = `<p class="text-center text-gray-500 text-sm py-10">سلتك فارغة حالياً ☕</p>`;
+        document.getElementById('cart-total').innerText = '0 ر.س';
+        btn.disabled = true; return;
+      }
+      btn.disabled = false;
+      document.getElementById('cart-total').innerText = cart.reduce((a, b) => a + b.price, 0) + ' ر.س';
+      box.innerHTML = cart.map(x => `
+        <div class="bg-card border border-white/10 rounded-2xl p-3 flex justify-between items-center">
+          <div>
+            <h5 class="font-bold text-sm text-white">${x.emoji} ${x.name}</h5>
+            <p class="text-[11px] text-gray-400">${x.details}</p>
+            <span class="text-xs font-bold text-gold">${x.price} ر.س</span>
+          </div>
+          <button type="button" onclick="removeFromCart(${x.uid})" class="text-xs text-red-400 px-2">حذف</button>
+        </div>`).join('');
+    }
+
+    function toggleCart(open) {
+      const d = document.getElementById('cart-drawer');
+      open ? d.classList.remove('hidden') : d.classList.add('hidden');
+    }
+
+    function placeOrder() {
+      cart = []; updateCartUI(); toggleCart(false);
+      const t = document.getElementById('order-tracker');
+      const st = document.getElementById('tracker-status');
+      const bar = document.getElementById('tracker-bar');
+      t.classList.remove('hidden');
+      st.innerText = "الباريستا يطحن حبوب القهوة الطازجة في كوفي عين..."; bar.style.width = "35%";
+      setTimeout(() => { st.innerText = "جاري الاستخلاص وتبخير الحليب..."; bar.style.width = "75%"; }, 3000);
+      setTimeout(() => { st.innerText = "كوبك جاهز للاستلام من كوفي عين! ✨"; bar.style.width = "100%"; }, 6000);
+    }
+
+    function openBaristaModal() {
+      const m = document.getElementById('barista-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeBaristaModal() {
+      const m = document.getElementById('barista-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function selectQuiz(k, v, btn) {
+      quizState[k] = v;
+      document.querySelectorAll('.quiz-' + k).forEach(b => b.className = `quiz-${k} py-2 rounded-xl bg-card border border-white/10 text-gray-300`);
+      btn.className = `quiz-${k} py-2 rounded-xl bg-card border border-gold text-gold font-bold`;
+    }
+
+    function recommendDrink() {
+      const m = menuItems.find(i => i.category !== 'dessert' && i.temp === quizState.temp && i.milk === (quizState.milk === 'yes') && i.flavorType === quizState.flavor)
+        || menuItems.find(i => i.temp === quizState.temp && i.milk === (quizState.milk === 'yes')) || menuItems[0];
+      const r = document.getElementById('barista-result');
+      r.classList.remove('hidden');
+      r.innerHTML = `
+        <p class="text-xs text-gray-400">الترشيح الأنسب لك:</p>
+        <p class="text-base font-black text-gold">${m.emoji} ${m.name}</p>
+        <button type="button" onclick="closeBaristaModal(); openItemModal(${m.id});" class="px-4 py-2 rounded-xl btn-gold text-xs font-bold">اطلبه الآن (${m.price} ر.س)</button>`;
+    }
+
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
+
+        
