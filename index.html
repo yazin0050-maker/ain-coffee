@@ -22,7 +22,7 @@
     .btn-gold { background: linear-gradient(135deg, #D4AF37, #B8860B); color: #0A0A0C; }
     .glass { background: rgba(27, 27, 33, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(212, 175, 55, 0.22); }
     .card-img { transition: transform 0.5s ease; }
-    .group:hover .card-img { transform: scale(1.08); }
+    .group:hover .card-img { transform: scale(1.07); }
   </style>
 </head>
 <body class="font-sans antialiased">
@@ -71,8 +71,8 @@
         </div>
       </div>
 
-      <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-full min-h-[260px]">
-        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="سيغنتشر عين" class="w-full h-full object-cover">
+      <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-full min-h-[260px] bg-charcoal">
+        <img src="https://unsplash.com/photos/U6pgvTBezEc/download?force=true&w=800" onerror="this.src=fallbackImg" alt="سيغنتشر عين" class="w-full h-full object-cover">
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent flex flex-col justify-end p-6">
           <div class="flex items-center justify-between">
             <div>
@@ -164,15 +164,17 @@
   </div>
 
   <script>
+    const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='%2318181d'/><circle cx='300' cy='180' r='70' fill='none' stroke='%23D4AF37' stroke-width='4'/><text x='300' y='195' font-size='48' text-anchor='middle' fill='%23D4AF37'>☕</text><text x='300' y='300' font-family='sans-serif' font-size='22' font-weight='bold' text-anchor='middle' fill='%23F3E5AB'>AIN COFFEE</text></svg>";
+
     const menuItems = [
-      { id: 1, name: "سيغنتشر عين الذهبي", en: "Ain Golden Signature", category: "espresso", moods: ["sweet", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 24, badge: "الأكثر طلباً", img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80", desc: "إسبريسو مزدوج من محصول إثيوبي مجفف مع صوص الكراميل المملح وحليب مخملي.", notes: ["كراميل مملح", "بندق", "شوكولاتة"], stats: { acidity: 35, body: 85, sweetness: 90 } },
-      { id: 2, name: "فلات وايت عين", en: "Ain Flat White", category: "espresso", moods: ["focus", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 19, badge: "كلاسيك", img: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=600&q=80", desc: "جرعة ريستريتو مركزة مع حليب مبخر بقوام مخملي ناعم لإبراز حلاوة الحليب.", notes: ["كاكاو داكن", "لوز", "كريمي"], stats: { acidity: 40, body: 80, sweetness: 65 } },
-      { id: 3, name: "آيس سبانش عين", en: "Iced Ain Spanish", category: "espresso", moods: ["sweet", "cold"], temp: "cold", milk: true, flavorType: "sweet", price: 22, badge: "منعش", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80", desc: "إسبريسو فاخر مع الحليب المكثف المحلى فوق مكعبات الثلج الكريستالية.", notes: ["توفي", "فانيليا", "قهوة محمصة"], stats: { acidity: 25, body: 85, sweetness: 95 } },
-      { id: 4, name: "V60 إثيوبيا همبيلا", en: "Ethiopia Hambela V60", category: "drip", moods: ["focus", "chill"], temp: "hot", milk: false, flavorType: "fruity", price: 23, badge: "محصول فاخر", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80", desc: "تقطير يدوي بمعالجة مجففة يمنحك إيحاءات الفواكه الحمراء والزهور.", notes: ["فراولة برية", "ياسمين", "خوخ"], stats: { acidity: 80, body: 55, sweetness: 85 } },
-      { id: 5, name: "آيس دريب كولومبيا", en: "Iced Colombia Drip", category: "drip", moods: ["cold", "focus"], temp: "cold", milk: false, flavorType: "fruity", price: 25, badge: "محدود", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80", desc: "تقطير بارد مباشر على الثلج يحبس العطرية الفاكهية والانتعاش الحمضي.", notes: ["مانجو", "حمضيات", "عسل"], stats: { acidity: 85, body: 50, sweetness: 80 } },
-      { id: 6, name: "كورتادو عين", en: "Ain Cortado", category: "espresso", moods: ["focus"], temp: "hot", milk: true, flavorType: "sweet", price: 17, badge: "تركيز", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", desc: "توازن 1:1 بين الإسبريسو القوي والحليب الدافئ لعشاق نكهة البن الواضحة.", notes: ["شوكولاتة داكنة", "جوز"], stats: { acidity: 45, body: 90, sweetness: 50 } },
-      { id: 7, name: "كولد برو 18 ساعة", en: "18-Hr Cold Brew", category: "drip", moods: ["cold", "focus"], temp: "cold", milk: false, flavorType: "sweet", price: 21, badge: "كافيين عالي", img: "https://images.unsplash.com/photo-1499961024600-ad094db305cc?auto=format&fit=crop&w=600&q=80", desc: "منقوع على البارد 18 ساعة لأعلى نعومة وأقل مرارة ممكنة.", notes: ["شوكولاتة", "دبس التمر"], stats: { acidity: 20, body: 95, sweetness: 70 } },
-      { id: 8, name: "كيكة التمر بالبيكان", en: "Date & Pecan Cake", category: "dessert", moods: ["sweet", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 26, badge: "حلى عين", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80", desc: "كيكة تمر دافئة هشة مع صوص التوفي الساخن وحبات البيكان المحمصة.", notes: ["تمر سكري", "توفي", "بيكان"], stats: { acidity: 10, body: 90, sweetness: 95 } }
+      { id: 1, name: "سيغنتشر عين الذهبي", en: "Ain Golden Signature", category: "espresso", moods: ["sweet", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 24, badge: "الأكثر طلباً", img: "https://unsplash.com/photos/U6pgvTBezEc/download?force=true&w=600", desc: "إسبريسو مزدوج من محصول إثيوبي مجفف مع صوص الكراميل المملح وحليب مخملي.", notes: ["كراميل مملح", "بندق", "شوكولاتة"], stats: { acidity: 35, body: 85, sweetness: 90 } },
+      { id: 2, name: "فلات وايت عين", en: "Ain Flat White", category: "espresso", moods: ["focus", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 19, badge: "كلاسيك", img: "https://unsplash.com/photos/RFHFV7lVQBY/download?force=true&w=600", desc: "جرعة ريستريتو مركزة مع حليب مبخر بقوام مخملي ناعم لإبراز حلاوة الحليب.", notes: ["كاكاو داكن", "لوز", "كريمي"], stats: { acidity: 40, body: 80, sweetness: 65 } },
+      { id: 3, name: "آيس سبانش عين", en: "Iced Ain Spanish", category: "espresso", moods: ["sweet", "cold"], temp: "cold", milk: true, flavorType: "sweet", price: 22, badge: "منعش", img: "https://unsplash.com/photos/Y2h2flJF7p0/download?force=true&w=600", desc: "إسبريسو فاخر مع الحليب المكثف المحلى فوق مكعبات الثلج الكريستالية.", notes: ["توفي", "فانيليا", "قهوة محمصة"], stats: { acidity: 25, body: 85, sweetness: 95 } },
+      { id: 4, name: "V60 إثيوبيا همبيلا", en: "Ethiopia Hambela V60", category: "drip", moods: ["focus", "chill"], temp: "hot", milk: false, flavorType: "fruity", price: 23, badge: "محصول فاخر", img: "https://unsplash.com/photos/8iEPHGbsp70/download?force=true&w=600", desc: "تقطير يدوي بمعالجة مجففة يمنحك إيحاءات الفواكه الحمراء والزهور.", notes: ["فراولة برية", "ياسمين", "خوخ"], stats: { acidity: 80, body: 55, sweetness: 85 } },
+      { id: 5, name: "آيس دريب كولومبيا", en: "Iced Colombia Drip", category: "drip", moods: ["cold", "focus"], temp: "cold", milk: false, flavorType: "fruity", price: 25, badge: "محدود", img: "https://unsplash.com/photos/BneOvTRN3RU/download?force=true&w=600", desc: "تقطير بارد مباشر على الثلج يحبس العطرية الفاكهية والانتعاش الحمضي.", notes: ["مانجو", "حمضيات", "عسل"], stats: { acidity: 85, body: 50, sweetness: 80 } },
+      { id: 6, name: "كورتادو عين", en: "Ain Cortado", category: "espresso", moods: ["focus"], temp: "hot", milk: true, flavorType: "sweet", price: 17, badge: "تركيز", img: "https://unsplash.com/photos/QPRj0bMb5Fk/download?force=true&w=600", desc: "توازن 1:1 بين الإسبريسو القوي والحليب الدافئ لعشاق نكهة البن الواضحة.", notes: ["شوكولاتة داكنة", "جوز"], stats: { acidity: 45, body: 90, sweetness: 50 } },
+      { id: 7, name: "كولد برو 18 ساعة", en: "18-Hr Cold Brew", category: "drip", moods: ["cold", "focus"], temp: "cold", milk: false, flavorType: "sweet", price: 21, badge: "كافيين عالي", img: "https://unsplash.com/photos/CEGGMS33U_A/download?force=true&w=600", desc: "منقوع على البارد 18 ساعة لأعلى نعومة وأقل مرارة ممكنة.", notes: ["شوكولاتة", "دبس التمر"], stats: { acidity: 20, body: 95, sweetness: 70 } },
+      { id: 8, name: "كيكة التمر بالبيكان", en: "Date & Pecan Cake", category: "dessert", moods: ["sweet", "chill"], temp: "hot", milk: true, flavorType: "sweet", price: 26, badge: "حلى عين", img: "https://unsplash.com/photos/LmJkZOy8u9I/download?force=true&w=600", desc: "كيكة تمر دافئة هشة مع صوص التوفي الساخن وحبات البيكان المحمصة.", notes: ["تمر سكري", "توفي", "بيكان"], stats: { acidity: 10, body: 90, sweetness: 95 } }
     ];
 
     let activeMood = 'all', activeCategory = 'all', quizState = { temp: 'hot', milk: 'yes', flavor: 'sweet' };
@@ -190,7 +192,7 @@
         <div onclick="openItemModal(${i.id})" class="group cursor-pointer bg-card border border-white/10 hover:border-gold/50 rounded-3xl overflow-hidden flex flex-col justify-between transition">
           <div>
             <div class="relative h-48 overflow-hidden bg-charcoal">
-              <img src="${i.img}" alt="${i.name}" loading="lazy" class="w-full h-full object-cover card-img">
+              <img src="${i.img}" onerror="this.src=fallbackImg" alt="${i.name}" class="w-full h-full object-cover card-img">
               <div class="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent"></div>
               <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-obsidian/85 text-gold border border-gold/30">${i.badge}</span>
               <span class="absolute bottom-3 left-3 text-base font-black px-3 py-0.5 rounded-xl bg-obsidian/90 text-gold">${i.price} ر.س</span>
@@ -238,7 +240,7 @@
       document.getElementById('modal-content').innerHTML = `
         <div>
           <div class="relative h-56 bg-obsidian">
-            <img src="${i.img}" alt="${i.name}" class="w-full h-full object-cover">
+            <img src="${i.img}" onerror="this.src=fallbackImg" alt="${i.name}" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
             <span class="absolute bottom-3 right-5 text-xs font-bold px-3 py-1 rounded-full bg-gold text-obsidian">${i.badge}</span>
           </div>
@@ -270,7 +272,7 @@
     }
 
     function closeItemModal() {
-      const m = document.getElementById('item-modal');
+        const m = document.getElementById('item-modal');
       m.classList.add('hidden'); m.classList.remove('flex');
     }
 
@@ -296,7 +298,7 @@
       const r = document.getElementById('barista-result');
       r.classList.remove('hidden');
       r.innerHTML = `
-        <img src="${m.img}" alt="${m.name}" class="w-20 h-20 rounded-2xl object-cover mx-auto border border-gold/40">
+        <img src="${m.img}" onerror="this.src=fallbackImg" alt="${m.name}" class="w-20 h-20 rounded-2xl object-cover mx-auto border border-gold/40">
         <p class="text-xs text-gray-400">الترشيح الأنسب لذائقتك:</p>
         <p class="text-base font-black text-gold">${m.name} (${m.price} ر.س)</p>
         <button type="button" onclick="closeBaristaModal(); openItemModal(${m.id});" class="px-4 py-2 rounded-xl btn-gold text-xs font-bold">عرض التفاصيل والإيحاءات</button>`;
