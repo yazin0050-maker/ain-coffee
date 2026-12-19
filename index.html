@@ -1,0 +1,111 @@
+smartAddBtn.addEventListener('click', () => {
+        const parsed = parseSmartLine(smartInput.value);
+        if (!parsed) {
+          showToast('اكتب اسم الوجبة والسعرات (مثال: شاورما دجاج | 450)', false);
+          return;
+        }
+        addMeal(parsed);
+        smartInput.value = '';
+      });
+
+      smartInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          smartAddBtn.click();
+        }
+      });
+
+      manualMealForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = mealNameInput.value.trim();
+        const calories = Number(mealCalInput.value);
+        if (!name  !calories  calories <= 0) {
+          showToast('تأكد من كتابة اسم الوجبة والسعرات', false);
+          return;
+        }
+        addMeal({
+          name,
+          calories,
+          type: mealTypeSelect.value,
+          protein: mealProteinInput.value,
+          carbs: mealCarbsInput.value,
+          fat: mealFatInput.value
+        });
+        manualMealForm.reset();
+      });
+
+      mealsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-delete-id]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-delete-id');
+        const idx = state.meals.findIndex(m => m.id === id);
+        if (idx !== -1) {
+          lastDeletedMeal = { meal: state.meals[idx], index: idx };
+          state.meals.splice(idx, 1);
+          if (!Array.isArray(state.deletedIds)) state.deletedIds = [];
+          if (!state.deletedIds.includes(id)) state.deletedIds.push(id);
+          saveState();
+          render();
+          showToast(تم حذف "${lastDeletedMeal.meal.name}", true);
+        }
+      });
+
+      toastUndoBtn.addEventListener('click', () => {
+        if (!lastDeletedMeal) return;
+        state.meals.splice(lastDeletedMeal.index, 0, lastDeletedMeal.meal);
+        if (Array.isArray(state.deletedIds)) {
+          state.deletedIds = state.deletedIds.filter(did => did !== lastDeletedMeal.meal.id);
+        }
+        lastDeletedMeal = null;
+        saveState();
+        render();
+        toast.classList.add('hidden');
+        showToast('تم استرجاع الوجبة', false);
+      });
+
+      openResetModalBtn.addEventListener('click', () => {
+        if (state.meals.length === 0) {
+          showToast('اليوم فاضي أصلاً، ما فيه وجبات لتصفيرها', false);
+          return;
+        }
+        resetModal.classList.remove('hidden');
+      });
+
+      cancelResetBtn.addEventListener('click', () => {
+        resetModal.classList.add('hidden');
+      });
+
+      resetModal.addEventListener('click', (e) => {
+        if (e.target === resetModal) resetModal.classList.add('hidden');
+      });
+
+      confirmResetBtn.addEventListener('click', () => {
+        const consumed = state.meals.reduce((acc, m) => acc + (Number(m.calories) || 0), 0);
+        state.history.unshift({
+          date: formatArabicDate(new Date()),
+          consumed,
+          goal: state.dailyGoal,
+          mealsCount: state.meals.length
+        });
+        state.meals = [];
+        saveState();
+        render();
+        resetModal.classList.add('hidden');
+        showToast('تم حفظ اليوم في السجل وتصفير العداد', false);
+      });
+
+      clearHistoryBtn.addEventListener('click', () => {
+        state.history = [];
+        saveState();
+        render();
+        showToast('تم مسح سجل الأيام السابقة', false);
+      });
+
+      // Init
+      todayDateLabel.textContent = formatArabicDate(new Date());
+      render();
+    })();
+  </script>
+</body>
+</html>
+`
